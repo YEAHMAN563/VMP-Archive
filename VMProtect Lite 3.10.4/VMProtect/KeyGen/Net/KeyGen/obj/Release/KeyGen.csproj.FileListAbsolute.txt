@@ -1,0 +1,7 @@
+E:\VMP-2.x-3.10.4\VMProtect Lite 3.10.4\VMProtect\KeyGen\Net\bin\VMProtect.KeyGen.dll.config
+E:\VMP-2.x-3.10.4\VMProtect Lite 3.10.4\VMProtect\KeyGen\Net\bin\VMProtect.KeyGen.dll
+E:\VMP-2.x-3.10.4\VMProtect Lite 3.10.4\VMProtect\KeyGen\Net\bin\VMProtect.KeyGen.pdb
+E:\VMP-2.x-3.10.4\VMProtect Lite 3.10.4\VMProtect\KeyGen\Net\KeyGen\obj\Release\KeyGen.csproj.AssemblyReference.cache
+E:\VMP-2.x-3.10.4\VMProtect Lite 3.10.4\VMProtect\KeyGen\Net\KeyGen\obj\Release\KeyGen.csproj.CoreCompileInputs.cache
+E:\VMP-2.x-3.10.4\VMProtect Lite 3.10.4\VMProtect\KeyGen\Net\KeyGen\obj\Release\VMProtect.KeyGen.dll
+E:\VMP-2.x-3.10.4\VMProtect Lite 3.10.4\VMProtect\KeyGen\Net\KeyGen\obj\Release\VMProtect.KeyGen.pdb
