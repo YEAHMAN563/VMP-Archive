@@ -10,6 +10,7 @@
     <RootNamespace>VMProtect.Runtime</RootNamespace>
     <AssemblyName>VMProtect.Runtime</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <SkipImportNuGetBuildTargets>true</SkipImportNuGetBuildTargets>
     <FileAlignment>512</FileAlignment>
     <TargetFrameworkProfile />
   </PropertyGroup>

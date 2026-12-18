@@ -1,0 +1,6 @@
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\bin\64\Debug\VMProtect.Runtime.dll
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\bin\64\Debug\VMProtect.Runtime.pdb
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\runtime\VMProtect.Runtime\obj\x64\Debug\VMProtect.Runtime.csproj.AssemblyReference.cache
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\runtime\VMProtect.Runtime\obj\x64\Debug\VMProtect.Runtime.csproj.CoreCompileInputs.cache
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\runtime\VMProtect.Runtime\obj\x64\Debug\VMProtect.Runtime.dll
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\runtime\VMProtect.Runtime\obj\x64\Debug\VMProtect.Runtime.pdb

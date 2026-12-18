@@ -3,17 +3,23 @@
   <ImportGroup Label="PropertySheets" />
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
+    <LegacyWdkRoot Condition="'$(LegacyWdkRoot)' == ''">C:\WinDDK\7600.16385.1</LegacyWdkRoot>
+    <LegacyWdkLib Condition="'$(Platform)' == 'Win32'">$(LegacyWdkRoot)\lib\wxp\i386</LegacyWdkLib>
+    <LegacyWdkLib Condition="'$(Platform)' == 'x64'">$(LegacyWdkRoot)\lib\wnet\amd64</LegacyWdkLib>
     <TargetExt>.sys</TargetExt>
     <LibraryPath />
     <GenerateManifest>false</GenerateManifest>
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
-      <PreprocessorDefinitions>WIN_DRIVER;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <!-- WDK 7.1's inferred-size C++ wrappers declare a duplicate template parameter. -->
+      <PreprocessorDefinitions>WIN_DRIVER;_CRT_SECURE_CPP_OVERLOAD_SECURE_NAMES=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <CallingConvention>StdCall</CallingConvention>
-      <AdditionalIncludeDirectories>C:\WinDDK\7600.16385.1\inc\crt;C:\WinDDK\7600.16385.1\inc\ddk;C:\WinDDK\7600.16385.1\inc\api\crt\stl70;C:\WinDDK\7600.16385.1\inc\api;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(LegacyWdkRoot)\inc\crt;$(LegacyWdkRoot)\inc\ddk;$(LegacyWdkRoot)\inc\api\crt\stl70;$(LegacyWdkRoot)\inc\api;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <IgnoreStandardIncludePath>true</IgnoreStandardIncludePath>
       <BufferSecurityCheck>false</BufferSecurityCheck>
+      <!-- The legacy kernel runtime supplies the x64 FH3 exception handler. -->
+      <AdditionalOptions Condition="'$(Platform)' == 'x64'">/d2FH4- %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <Link>
       <AdditionalDependencies>ntoskrnl.lib;hal.lib</AdditionalDependencies>
@@ -23,14 +29,19 @@
       <SubSystem>Native</SubSystem>
       <Driver>Driver</Driver>
       <EntryPointSymbol>DllMain</EntryPointSymbol>
-      <AdditionalLibraryDirectories>C:\WinDDK\7600.16385.1\lib\wxp\i386;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(LegacyWdkLib);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <RandomizedBaseAddress>
       </RandomizedBaseAddress>
       <DataExecutionPrevention>
       </DataExecutionPrevention>
       <ModuleDefinitionFile>../runtime/runtime.def</ModuleDefinitionFile>
       <GenerateMapFile>true</GenerateMapFile>
+      <AdditionalOptions Condition="'$(Platform)' == 'x64'">/d2:-FH4- %(AdditionalOptions)</AdditionalOptions>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup />
+  <Target Name="CheckLegacyDriverKit" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(LegacyWdkRoot)\inc\ddk\ntddk.h') Or !Exists('$(LegacyWdkLib)\ntoskrnl.lib')"
+           Text="WDK 7.1 headers or $(Platform) libraries are missing. Set LegacyWdkRoot to the WDK 7.1 installation directory." />
+  </Target>
 </Project>

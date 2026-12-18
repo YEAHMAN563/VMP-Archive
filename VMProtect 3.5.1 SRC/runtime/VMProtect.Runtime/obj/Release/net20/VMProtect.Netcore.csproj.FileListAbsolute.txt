@@ -1,0 +1,10 @@
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\bin\32\Release\net20\VMProtect.Netcore.dll
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\bin\32\Release\net20\VMProtect.Netcore.pdb
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\runtime\VMProtect.Runtime\obj\Release\net20\VMProtect.Netcore.csproj.AssemblyReference.cache
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\runtime\VMProtect.Runtime\obj\Release\net20\VMProtect.Netcore.GeneratedMSBuildEditorConfig.editorconfig
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\runtime\VMProtect.Runtime\obj\Release\net20\VMProtect.Netcore.AssemblyInfoInputs.cache
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\runtime\VMProtect.Runtime\obj\Release\net20\VMProtect.Netcore.AssemblyInfo.cs
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\runtime\VMProtect.Runtime\obj\Release\net20\VMProtect.Netcore.csproj.CoreCompileInputs.cache
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\runtime\VMProtect.Runtime\obj\Release\net20\VMProtect.Netcore.sourcelink.json
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\runtime\VMProtect.Runtime\obj\Release\net20\VMProtect.Netcore.dll
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\runtime\VMProtect.Runtime\obj\Release\net20\VMProtect.Netcore.pdb

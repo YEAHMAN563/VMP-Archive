@@ -33,15 +33,9 @@ BitmapUtils::~BitmapUtils()
 		FreeLibrary(hUxTheme_);
 }
 
-bool BitmapUtils::IsVistaOrLater() const
+bool BitmapUtils::HasBufferedPaint() const
 {
-	static OSVERSIONINFO vi = {};
-	if(0 == vi.dwOSVersionInfoSize)
-	{
-		vi.dwOSVersionInfoSize = sizeof(vi);
-		GetVersionEx(&vi);
-	}
-	return vi.dwMajorVersion >= 6;
+	return pfnBeginBufferedPaint_ && pfnEndBufferedPaint_ && pfnGetBufferedPaintBits_;
 }
 
 HBITMAP BitmapUtils::IconToBitmapPARGB32(HINSTANCE hInst, UINT uIcon)
@@ -51,7 +45,7 @@ HBITMAP BitmapUtils::IconToBitmapPARGB32(HINSTANCE hInst, UINT uIcon)
         return it->second;
 
 	HBITMAP hBmp = HBMMENU_CALLBACK;
-	if (IsVistaOrLater()) {
+	if (HasBufferedPaint()) {
 		HICON hIcon = static_cast<HICON>(LoadImageW(hInst, MAKEINTRESOURCE(uIcon), IMAGE_ICON, 16, 16, LR_DEFAULTCOLOR));
 		hBmp = IconToBitmapPARGB32(hIcon);
 		DestroyIcon(hIcon);
@@ -65,7 +59,7 @@ HBITMAP BitmapUtils::IconToBitmapPARGB32(HINSTANCE hInst, UINT uIcon)
 
 HBITMAP BitmapUtils::IconToBitmapPARGB32(HICON hIcon) const
 {
-    if (!hIcon || !IsVistaOrLater())
+    if (!hIcon || !HasBufferedPaint())
         return NULL;
 
     SIZE sizIcon;
@@ -239,3 +233,14 @@ HRESULT BitmapUtils::ConvertToPARGB32(HDC hdc, __inout Gdiplus::ARGB *pargb, HBI
 
     return hr;
 }
+
+// Previous code, retained for comparison.
+// bool BitmapUtils::IsVistaOrLater() const
+// 	static OSVERSIONINFO vi = {};
+// 	if(0 == vi.dwOSVersionInfoSize)
+// 	{
+// 		vi.dwOSVersionInfoSize = sizeof(vi);
+// 		GetVersionEx(&vi);
+// 	return vi.dwMajorVersion >= 6;
+// 	if (IsVistaOrLater()) {
+//     if (!hIcon || !IsVistaOrLater())

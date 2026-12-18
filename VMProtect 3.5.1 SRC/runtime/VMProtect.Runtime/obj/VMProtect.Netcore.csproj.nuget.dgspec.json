@@ -1,0 +1,143 @@
+{
+  "format": 1,
+  "restore": {
+    "E:\\VMP-2.x-3.10.4\\VMProtect 3.5.1 SRC\\runtime\\VMProtect.Runtime\\VMProtect.Netcore.csproj": {}
+  },
+  "projects": {
+    "E:\\VMP-2.x-3.10.4\\VMProtect 3.5.1 SRC\\runtime\\VMProtect.Runtime\\VMProtect.Netcore.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "E:\\VMP-2.x-3.10.4\\VMProtect 3.5.1 SRC\\runtime\\VMProtect.Runtime\\VMProtect.Netcore.csproj",
+        "projectName": "VMProtect.Netcore",
+        "projectPath": "E:\\VMP-2.x-3.10.4\\VMProtect 3.5.1 SRC\\runtime\\VMProtect.Runtime\\VMProtect.Netcore.csproj",
+        "packagesPath": "C:\\Users\\corne\\.nuget\\packages\\",
+        "outputPath": "E:\\VMP-2.x-3.10.4\\VMProtect 3.5.1 SRC\\runtime\\VMProtect.Runtime\\obj\\",
+        "projectStyle": "PackageReference",
+        "crossTargeting": true,
+        "configFilePaths": [
+          "C:\\Users\\corne\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net20",
+          "net40",
+          "netcoreapp3.0",
+          "netstandard2.1"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net20": {
+            "framework": "net20",
+            "targetAlias": "net20",
+            "projectReferences": {}
+          },
+          "net40": {
+            "framework": "net40",
+            "targetAlias": "net40",
+            "projectReferences": {}
+          },
+          "netcoreapp3.0": {
+            "framework": "netcoreapp3.0",
+            "targetAlias": "netcoreapp3.0",
+            "projectReferences": {}
+          },
+          "netstandard2.1": {
+            "framework": "netstandard2.1",
+            "targetAlias": "netstandard2.1",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.400"
+      },
+      "frameworks": {
+        "net20": {
+          "framework": "net20",
+          "targetAlias": "net20",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.402\\RuntimeIdentifierGraph.json"
+        },
+        "net40": {
+          "framework": "net40",
+          "targetAlias": "net40",
+          "dependencies": {
+            "Microsoft.NETFramework.ReferenceAssemblies": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[1.0.3, )",
+              "autoReferenced": true
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.402\\RuntimeIdentifierGraph.json"
+        },
+        "netcoreapp3.0": {
+          "framework": "netcoreapp3.0",
+          "targetAlias": "netcoreapp3.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[3.0.1, 3.0.1]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[3.0.0, 3.0.0]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[3.0.0, 3.0.0]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.402\\RuntimeIdentifierGraph.json"
+        },
+        "netstandard2.1": {
+          "framework": "netstandard2.1",
+          "targetAlias": "netstandard2.1",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "NETStandard.Library": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.402\\RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

@@ -2825,7 +2825,7 @@ private:
 	std::string win_dir_;
 	std::vector<FrameworkPathInfo> dotnet_dir_list_;
 
-	struct ci_less : std::binary_function<std::string, std::string, bool>
+	struct ci_less
 	{
 		bool operator() (const std::string &s1, const std::string &s2) const
 		{
@@ -2839,3 +2839,6 @@ private:
 };
 
 #endif
+
+// Previous code, retained for comparison.
+// 	struct ci_less : std::binary_function<std::string, std::string, bool>

@@ -1,0 +1,8 @@
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\runtime\VMProtect.Runtime\Tests\UnitTestProject\obj\Release\UnitTestProject.csproj.AssemblyReference.cache
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\runtime\VMProtect.Runtime\Tests\UnitTestProject\obj\Release\UnitTestProject.csproj.CoreCompileInputs.cache
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\runtime\VMProtect.Runtime\Tests\UnitTestProject\bin\Release\UnitTestProject.dll
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\runtime\VMProtect.Runtime\Tests\UnitTestProject\bin\Release\UnitTestProject.pdb
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\runtime\VMProtect.Runtime\Tests\UnitTestProject\bin\Release\Microsoft.VisualStudio.QualityTools.UnitTestFramework.dll
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\runtime\VMProtect.Runtime\Tests\UnitTestProject\obj\Release\UnitTest.294DD5B1.Up2Date
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\runtime\VMProtect.Runtime\Tests\UnitTestProject\obj\Release\UnitTestProject.dll
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\runtime\VMProtect.Runtime\Tests\UnitTestProject\obj\Release\UnitTestProject.pdb

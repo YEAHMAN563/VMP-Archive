@@ -509,30 +509,6 @@ typedef enum _EXCEPTION_DISPOSITION {
 } EXCEPTION_DISPOSITION;
 
 //
-// Thread Local Storage
-//
-
-typedef struct _IMAGE_TLS_DIRECTORY64 {
-    ULONGLONG   StartAddressOfRawData;
-    ULONGLONG   EndAddressOfRawData;
-    ULONGLONG   AddressOfIndex;         // PDWORD
-    ULONGLONG   AddressOfCallBacks;     // PIMAGE_TLS_CALLBACK *;
-    DWORD   SizeOfZeroFill;
-    union { DWORD   Characteristics; };
-} IMAGE_TLS_DIRECTORY64;
-typedef IMAGE_TLS_DIRECTORY64 * PIMAGE_TLS_DIRECTORY64;
-
-typedef struct _IMAGE_TLS_DIRECTORY32 {
-    DWORD   StartAddressOfRawData;
-    DWORD   EndAddressOfRawData;
-    DWORD   AddressOfIndex;             // PDWORD
-    DWORD   AddressOfCallBacks;         // PIMAGE_TLS_CALLBACK *
-    DWORD   SizeOfZeroFill;
-    union { DWORD   Characteristics; };
-} IMAGE_TLS_DIRECTORY32;
-typedef IMAGE_TLS_DIRECTORY32 * PIMAGE_TLS_DIRECTORY32;
-
-//
 // Debug Format
 //
 
@@ -580,16 +556,29 @@ typedef struct _IMAGE_SYMBOL {
 
 #endif // VMP_GNU
 
-#ifndef RUNTIME_FUNCTION_INDIRECT
-typedef struct _RUNTIME_FUNCTION {
+struct PE_X64_RUNTIME_FUNCTION {
 	DWORD BeginAddress;
 	DWORD EndAddress;
-	union {
-		DWORD UnwindInfoAddress;
-		DWORD UnwindData;
-	};
-} RUNTIME_FUNCTION;
-#endif
+	DWORD UnwindData;
+};
+
+struct PE_TLS_DIRECTORY64 {
+	ULONGLONG StartAddressOfRawData;
+	ULONGLONG EndAddressOfRawData;
+	ULONGLONG AddressOfIndex;
+	ULONGLONG AddressOfCallBacks;
+	DWORD SizeOfZeroFill;
+	DWORD Characteristics;
+};
+
+struct PE_TLS_DIRECTORY32 {
+	DWORD StartAddressOfRawData;
+	DWORD EndAddressOfRawData;
+	DWORD AddressOfIndex;
+	DWORD AddressOfCallBacks;
+	DWORD SizeOfZeroFill;
+	DWORD Characteristics;
+};
 
 typedef enum _UNWIND_OP_CODES
 {
@@ -636,6 +625,8 @@ typedef struct _UNWIND_INFO
 	#define UNW_FLAG_NHANDLER  0
 	#define UNW_FLAG_EHANDLER  1
 	#define UNW_FLAG_UHANDLER  2
+#endif
+#ifndef UNW_FLAG_CHAININFO
 	#define UNW_FLAG_CHAININFO 4
 #endif
 
@@ -771,12 +762,12 @@ typedef struct _IMAGE_DELAY_IMPORT_DESCRIPTOR {
 	DWORD   TimeStamp;
 } IMAGE_DELAY_IMPORT_DESCRIPTOR;
 
-typedef struct _IMAGE_LOAD_CONFIG_CODE_INTEGRITY {
+typedef struct _IMAGE_LOAD_CONFIG_CODE_INTEGRITY_EX {
 	WORD    Flags;          // Flags to indicate if CI information is available, etc.
 	WORD    Catalog;        // 0xFFFF means not available
 	DWORD   CatalogOffset;
 	DWORD   Reserved;       // Additional bitmask to be defined later
-} IMAGE_LOAD_CONFIG_CODE_INTEGRITY, *PIMAGE_LOAD_CONFIG_CODE_INTEGRITY;
+} IMAGE_LOAD_CONFIG_CODE_INTEGRITY_EX, *PIMAGE_LOAD_CONFIG_CODE_INTEGRITY_EX;
 
 //
 // Load Configuration Directory Entry
@@ -808,7 +799,7 @@ typedef struct _IMAGE_LOAD_CONFIG_DIRECTORYEX32 {
 	DWORD   GuardCFFunctionTable;           // VA
 	DWORD   GuardCFFunctionCount;
 	DWORD   GuardFlags;
-	IMAGE_LOAD_CONFIG_CODE_INTEGRITY CodeIntegrity;
+	IMAGE_LOAD_CONFIG_CODE_INTEGRITY_EX CodeIntegrity;
 	DWORD   GuardAddressTakenIatEntryTable; // VA
 	DWORD   GuardAddressTakenIatEntryCount;
 	DWORD   GuardLongJumpTargetTable;       // VA
@@ -848,7 +839,7 @@ typedef struct _IMAGE_LOAD_CONFIG_DIRECTORYEX64 {
 	ULONGLONG  GuardCFFunctionTable;           // VA
 	ULONGLONG  GuardCFFunctionCount;
 	DWORD      GuardFlags;
-	IMAGE_LOAD_CONFIG_CODE_INTEGRITY CodeIntegrity;
+	IMAGE_LOAD_CONFIG_CODE_INTEGRITY_EX CodeIntegrity;
 	ULONGLONG  GuardAddressTakenIatEntryTable; // VA
 	ULONGLONG  GuardAddressTakenIatEntryCount;
 	ULONGLONG  GuardLongJumpTargetTable;       // VA
@@ -878,3 +869,34 @@ typedef struct _IMAGE_LOAD_CONFIG_DIRECTORYEX64 {
 #define IMAGE_GUARD_CF_FUNCTION_TABLE_SIZE_SHIFT       28         // Shift to right-justify Guard CF function table stride
 
 #endif // PE_H
+
+// Previous code, retained for comparison.
+// //
+// // Thread Local Storage
+// typedef struct _IMAGE_TLS_DIRECTORY64 {
+//     ULONGLONG   StartAddressOfRawData;
+//     ULONGLONG   EndAddressOfRawData;
+//     ULONGLONG   AddressOfIndex;         // PDWORD
+//     ULONGLONG   AddressOfCallBacks;     // PIMAGE_TLS_CALLBACK *;
+//     DWORD   SizeOfZeroFill;
+//     union { DWORD   Characteristics; };
+// } IMAGE_TLS_DIRECTORY64;
+// typedef IMAGE_TLS_DIRECTORY64 * PIMAGE_TLS_DIRECTORY64;
+// typedef struct _IMAGE_TLS_DIRECTORY32 {
+//     DWORD   StartAddressOfRawData;
+//     DWORD   EndAddressOfRawData;
+//     DWORD   AddressOfIndex;             // PDWORD
+//     DWORD   AddressOfCallBacks;         // PIMAGE_TLS_CALLBACK *
+// } IMAGE_TLS_DIRECTORY32;
+// typedef IMAGE_TLS_DIRECTORY32 * PIMAGE_TLS_DIRECTORY32;
+// #ifndef RUNTIME_FUNCTION_INDIRECT
+// typedef struct _RUNTIME_FUNCTION {
+// 	union {
+// 		DWORD UnwindInfoAddress;
+// 		DWORD UnwindData;
+// 	};
+// } RUNTIME_FUNCTION;
+// #endif
+// typedef struct _IMAGE_LOAD_CONFIG_CODE_INTEGRITY {
+// } IMAGE_LOAD_CONFIG_CODE_INTEGRITY, *PIMAGE_LOAD_CONFIG_CODE_INTEGRITY;
+// 	IMAGE_LOAD_CONFIG_CODE_INTEGRITY CodeIntegrity;

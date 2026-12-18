@@ -6,7 +6,8 @@
 #include "help_browser.h"
 
 #ifndef VMP_GNU
-#ifndef _DEBUG
+// Previous check: #ifndef _DEBUG
+#if !defined(_DEBUG) && !defined(VMP_QT_SHARED)
 #include <QtCore\QtPlugin>
 Q_IMPORT_PLUGIN(QWindowsIntegrationPlugin);
 #endif

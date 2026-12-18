@@ -3159,7 +3159,7 @@ void PERuntimeFunctionList::ReadFromFile(PEArchitecture &file, PEDirectory &dire
 
 	address_ = directory.address();
 	uint64_t image_base = file.image_base();
-	RUNTIME_FUNCTION data;
+	PE_X64_RUNTIME_FUNCTION data;
 	std::vector<uint8_t> call_frame_instructions;
 	for (size_t i = 0; i < directory.size(); i += sizeof(data)) {
 		file.Read(&data, sizeof(data));
@@ -3173,7 +3173,7 @@ size_t PERuntimeFunctionList::WriteToFile(PEArchitecture &file)
 
 	size_t res = 0;
 	uint64_t image_base = file.image_base();
-	RUNTIME_FUNCTION data;
+	PE_X64_RUNTIME_FUNCTION data;
 	for (size_t i = 0; i < count(); i++) {
 		PERuntimeFunction *runtime_function = item(i);
 		data.BeginAddress = static_cast<uint32_t>(runtime_function->begin() - image_base);
@@ -3355,7 +3355,7 @@ void PERuntimeFunctionList::FreeByManager(MemoryManager &manager)
 		return;
 
 	if (count())
-		manager.Add(address_, sizeof(RUNTIME_FUNCTION) * count());
+		manager.Add(address_, sizeof(PE_X64_RUNTIME_FUNCTION) * count());
 }
 
 /**
@@ -3398,7 +3398,7 @@ void PETLSDirectory::ReadFromFile(PEArchitecture &file, PEDirectory &directory)
 	address_ = directory.address();
 
 	if (file.cpu_address_size() == osDWord) {
-		IMAGE_TLS_DIRECTORY32 tls;
+		PE_TLS_DIRECTORY32 tls;
 		file.Read(&tls, sizeof(tls));
 		start_address_of_raw_data_ = tls.StartAddressOfRawData;
 		end_address_of_raw_data_ = tls.EndAddressOfRawData;
@@ -3407,7 +3407,7 @@ void PETLSDirectory::ReadFromFile(PEArchitecture &file, PEDirectory &directory)
 		size_of_zero_fill_ = tls.SizeOfZeroFill;
 		characteristics_ = tls.Characteristics;
 	} else {
-		IMAGE_TLS_DIRECTORY64 tls;
+		PE_TLS_DIRECTORY64 tls;
 		file.Read(&tls, sizeof(tls));
 		start_address_of_raw_data_ = tls.StartAddressOfRawData;
 		end_address_of_raw_data_ = tls.EndAddressOfRawData;
@@ -6123,3 +6123,9 @@ void COFFFile::AddSymbol(size_t segment, size_t offset, const std::string &name)
 
 	section->Add(NOT_ID, address, 0, name);
 }
+
+// Previous code, retained for comparison.
+// 	RUNTIME_FUNCTION data;
+// 		manager.Add(address_, sizeof(RUNTIME_FUNCTION) * count());
+// 		IMAGE_TLS_DIRECTORY32 tls;
+// 		IMAGE_TLS_DIRECTORY64 tls;

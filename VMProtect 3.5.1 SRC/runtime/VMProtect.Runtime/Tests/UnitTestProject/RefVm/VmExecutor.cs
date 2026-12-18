@@ -4965,37 +4965,9 @@ namespace UnitTestProject.RefVm
 		    }
 		    if (declaringType == SimpleTypeHelper.TypedReferenceType)
 		    {
-			    var name = mb.Name;
-			    var i = args.Length;
-			    if (i != 1)
-			    {
-				    if (i == 2)
-				    {
-					    if (name == StringDecryptor.GetString(-1550345495) /* SetTypedReference */)
-					    {
-						    TypedReference.SetTypedReference((TypedReference)args[0], args[1]);
-						    return true;
-					    }
-				    }
-			    }
-			    else
-			    {
-				    if (name == StringDecryptor.GetString(-1550345682) /* GetTargetType */)
-				    {
-					    result = TypedReference.GetTargetType((TypedReference)args[0]);
-					    return true;
-				    }
-				    if (name == StringDecryptor.GetString(-1550345534) /* TargetTypeToken */)
-				    {
-					    result = TypedReference.TargetTypeToken((TypedReference)args[0]);
-					    return true;
-				    }
-				    if (name == StringDecryptor.GetString(-1550345512) /* ToObject */)
-				    {
-					    result = TypedReference.ToObject((TypedReference)args[0]);
-					    return true;
-				    }
-			    }
+			    // TypedReference is stack-only in modern C# and cannot be boxed into
+			    // object[] arguments. Let the normal invocation path handle it.
+			    return false;
 		    }
 		    else if (declaringType == AssemblyType)
 		    {
@@ -7503,3 +7475,23 @@ namespace UnitTestProject.RefVm
 	    }
     }
 }
+
+// Previous code, retained for comparison.
+// 			    var name = mb.Name;
+// 			    var i = args.Length;
+// 			    if (i != 1)
+// 			    {
+// 				    if (i == 2)
+// 				    {
+// 					    if (name == StringDecryptor.GetString(-1550345495) /* SetTypedReference */)
+// 					    {
+// 						    TypedReference.SetTypedReference((TypedReference)args[0], args[1]);
+// 						    return true;
+// 			    else
+// 				    if (name == StringDecryptor.GetString(-1550345682) /* GetTargetType */)
+// 					    result = TypedReference.GetTargetType((TypedReference)args[0]);
+// 					    return true;
+// 				    if (name == StringDecryptor.GetString(-1550345534) /* TargetTypeToken */)
+// 					    result = TypedReference.TargetTypeToken((TypedReference)args[0]);
+// 				    if (name == StringDecryptor.GetString(-1550345512) /* ToObject */)
+// 					    result = TypedReference.ToObject((TypedReference)args[0]);

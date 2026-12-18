@@ -1,0 +1,6 @@
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\bin\VMProtect.SDK.dll
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\bin\VMProtect.SDK.pdb
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\sdk\VMProtect.SDK\obj\Debug\VMProtect.SDK.csproj.AssemblyReference.cache
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\sdk\VMProtect.SDK\obj\Debug\VMProtect.SDK.csproj.CoreCompileInputs.cache
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\sdk\VMProtect.SDK\obj\Debug\VMProtect.SDK.dll
+E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\sdk\VMProtect.SDK\obj\Debug\VMProtect.SDK.pdb

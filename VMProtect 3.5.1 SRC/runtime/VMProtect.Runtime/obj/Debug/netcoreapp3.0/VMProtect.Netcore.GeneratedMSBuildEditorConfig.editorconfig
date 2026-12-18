@@ -1,0 +1,8 @@
+is_global = true
+build_property.RootNamespace = VMProtect.Netcore
+build_property.ProjectDir = E:\VMP-2.x-3.10.4\VMProtect 3.5.1 SRC\runtime\VMProtect.Runtime\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.CsWinRTUseWindowsUIXamlProjections = false
+build_property.EffectiveAnalysisLevelStyle = 
+build_property.EnableCodeStyleSeverity = 

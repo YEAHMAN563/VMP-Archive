@@ -26,7 +26,7 @@ private:
     HRESULT ConvertToPARGB32(HDC hdc, __inout Gdiplus::ARGB *pargb, HBITMAP hbmp, SIZE& sizImage, int cxRow) const;
 	std::map<UINT, HBITMAP> bitmaps_;
 
-	bool IsVistaOrLater() const;
+	bool HasBufferedPaint() const;
 	HMODULE hUxTheme_;
 	FN_GetBufferedPaintBits pfnGetBufferedPaintBits_;
 	FN_BeginBufferedPaint pfnBeginBufferedPaint_;
@@ -34,3 +34,6 @@ private:
 };
 
 #endif
+
+// Previous code, retained for comparison.
+// 	bool IsVistaOrLater() const;
