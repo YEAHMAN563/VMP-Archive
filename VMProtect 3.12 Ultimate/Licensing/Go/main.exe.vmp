@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Document Version="2">
+    <Protection InputFileName="main.exe" Options="262400" VMCodeSectionName=".???" VMComplexity="20">
+        <Messages />
+        <Folders>
+            <Folder Name="VMProtectSDK" />
+        </Folders>
+        <Procedures>
+            <Procedure MapAddress="main.main" Options="0" />
+            <Procedure MapAddress="vmprotect._Cfunc_CString" Options="0" Folder="0" />
+            <Procedure MapAddress="vmprotect._Cfunc_VMProtectGetCurrentHWID.abi0" Options="0" Folder="0" />
+            <Procedure MapAddress="vmprotect._Cfunc_VMProtectGetSerialNumberData.abi0" Options="0" Folder="0" />
+            <Procedure MapAddress="vmprotect._Cfunc_VMProtectSetSerialNumber.abi0" Options="0" Folder="0" />
+            <Procedure MapAddress="vmprotect._Cfunc_free.abi0" Options="0" Folder="0" />
+            <Procedure MapAddress="vmprotect._cgo_cmalloc.abi0" Options="0" Folder="0" />
+            <Procedure MapAddress="vmprotect.SetSerialNumber" Options="0" Folder="0" />
+            <Procedure MapAddress="vmprotect.SetSerialNumber.SetSerialNumber.func1.func2" Options="0" Folder="0" />
+            <Procedure MapAddress="vmprotect.GetSerialNumberData" Options="0" Folder="0" />
+            <Procedure MapAddress="vmprotect.GetCurrentHWID" Options="0" Folder="0" />
+            <Procedure MapAddress="_cgo_2dfddc7956f1_Cfunc_VMProtectGetCurrentHWID" Options="0" Folder="0" />
+            <Procedure MapAddress="_cgo_2dfddc7956f1_Cfunc_VMProtectGetSerialNumberData" Options="0" Folder="0" />
+            <Procedure MapAddress="_cgo_2dfddc7956f1_Cfunc_VMProtectGetSerialNumberState" Options="0" Folder="0" />
+            <Procedure MapAddress="_cgo_2dfddc7956f1_Cfunc_VMProtectIsDebuggerPresent" Options="0" Folder="0" />
+            <Procedure MapAddress="_cgo_2dfddc7956f1_Cfunc_VMProtectIsProtected" Options="0" Folder="0" />
+            <Procedure MapAddress="_cgo_2dfddc7956f1_Cfunc_VMProtectIsValidImageCRC" Options="0" Folder="0" />
+            <Procedure MapAddress="_cgo_2dfddc7956f1_Cfunc_VMProtectIsVirtualMachinePresent" Options="0" Folder="0" />
+            <Procedure MapAddress="_cgo_2dfddc7956f1_Cfunc_VMProtectSetSerialNumber" Options="0" Folder="0" />
+        </Procedures>
+        <Objects />
+    </Protection>
+    <DLLBox>
+        <Folders />
+    </DLLBox>
+    <Script />
+    <LicenseManager ProductCode="H2CL9eqdO+w=" Algorithm="RSA" Bits="2048" PublicExp="AAEAAQ==" PrivateExp="xDH1nBX2ki/Gszlwuu2i9s/mzoIhg2rirCCsGvMaHec9MwmxxwOV5JQdj/RsgM7/lgP/aKuL07KBE5c5UnXWMcdAdllVvbsBWACTpTrCkPng6HZ6/enk9aUiuSkyXF9+wBRk/oKPtHLXba2KwcxaAgkenQhbmM7lP5kw6Im5yVHSJHfYM9Znc5eijm8GN8424RCBP61Q0YF4YwzemKB2KTryjB9N/irofgYBVyTZkzvNyyU11Dde3UOzauxaxnc6ZqmEEaXDTsr9FJgLiIrP1aLP5bRZ3+R+oKFtTEgkgA2BCaZJZT7r6dDnf4K+M2Hl7x5WN2YqQPgV2xDzuArCtQ==" Modulus="4fbW4ojuVWPwDSxhnAS5LRQF12W01KMVv2buVxX5DJuDbVlyK97IyTL6PLwgnQt4LJvrc7zzbBZRZOzA3aEV4qWT+JNwFeLMTs+j0SaDl1cHx7ULz7Q3OeogygkYNy7DD4owJGKNs46zFb0MsDntQBnFxGKZsjUfggYzpV5LJ3KBoZYdExyUh5Ui/E5nZdmbMkCra4L7kCs5BZaQ13TZp5+FbraD461+J07KiOpRetvt12ma/FRFJWmkTCxvLJnfXTwptpys5GnX08j8qtH/Jlrs317K9k5BImNXMNWkKDe3Dm0U7k0+ATlgYaKavGSgJ9+ffCY2bxHKjj8SJf2x1Q==" />
+</Document>
